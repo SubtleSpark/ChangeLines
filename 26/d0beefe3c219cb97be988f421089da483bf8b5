@@ -1,0 +1,36 @@
+README.md
+  h_e1e61ddab93292 9-24
+build.gradle.kts
+  h_e1e61ddab93292 23-24
+scripts/git-log-smoke/ViewportProbe.java
+  h_e1e61ddab93292 1-181
+scripts/git-log-smoke/run.py
+  h_e1e61ddab93292 1-146
+src/main/java/dev/subtlespark/changelines/GitLogNumstat.java
+  h_e1e61ddab93292 1-46
+src/main/java/dev/subtlespark/changelines/GitLogStatsColumn.java
+  h_e1e61ddab93292 1-66
+src/main/java/dev/subtlespark/changelines/GitLogStatsService.java
+  h_e1e61ddab93292 1-245
+src/main/java/dev/subtlespark/changelines/RecalculateLogStatsAction.java
+  h_e1e61ddab93292 1-42
+src/main/resources/META-INF/git-log.xml
+  h_e1e61ddab93292 1-12
+src/main/resources/META-INF/plugin.xml
+  h_e1e61ddab93292 14
+src/test/java/dev/subtlespark/changelines/GitLogNumstatTest.java
+  h_e1e61ddab93292 1-74
+src/test/java/dev/subtlespark/changelines/GitLogStatsRefreshTest.java
+  h_e1e61ddab93292 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "26d0beefe3c219cb97be988f421089da483bf8b5",
+  "prompts": {},
+  "humans": {
+    "h_e1e61ddab93292": {
+      "author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
