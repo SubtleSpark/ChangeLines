@@ -19,7 +19,7 @@ Git Log 左侧的 **Line Changes** 列默认开启，显示每个提交所有文
 在 macOS 上可用本机 IDEA 与本地构建的 ZIP 复测这列。命令会创建临时沙盒和 3000 个合成提交，核对列顺序、选择态及各阶段实际 Git 命令数：
 
 ```bash
-python3 scripts/git-log-smoke/run.py "/path/to/IntelliJ IDEA.app" build/distributions/ChangeLines-0.3.5.zip
+python3 scripts/git-log-smoke/run.py "/path/to/IntelliJ IDEA.app" build/distributions/ChangeLines-0.3.6.zip
 ```
 
 ## 界面示意
