@@ -20,6 +20,8 @@ dependencies {
         intellijIdea("2026.1")
         bundledModule("intellij.platform.vcs.impl.shared")
         bundledModule("intellij.platform.vcs.impl")
+        bundledModule("intellij.platform.vcs.log.impl")
+        bundledPlugin("Git4Idea")
         testFramework(TestFrameworkType.Platform)
     }
     testImplementation("junit:junit:4.13.2")
