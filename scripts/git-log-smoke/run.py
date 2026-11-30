@@ -83,7 +83,7 @@ def verify(repo, probe, trace):
         last = int(stamp)
 
 
-def run(ide, plugin, work):
+def run(ide, plugin, work, theme):
     repo = work / "perf-repo"
     fixture(repo)
     dirs = {key: work / key for key in ("config", "system", "plugins", "log")}
@@ -118,6 +118,8 @@ exec "{git_path}" "$@"
     wrapper.chmod(0o755)
     with options.open("a") as file:
         file.write(f"-Dchangelines.smoke.git={wrapper}\n")
+        if theme:
+            file.write(f"-Dchangelines.smoke.theme={theme}\n")
     trace = work / "git-trace.jsonl"
     env = dict(os.environ, IDEA_VM_OPTIONS=str(options), GIT_TRACE2_EVENT=str(trace))
     marker = dirs["log"] / "viewport-probe"
@@ -141,6 +143,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("idea", type=Path)
     parser.add_argument("plugin_zip", type=Path)
+    parser.add_argument("--theme", choices=("light", "dark"), help="Theme for this disposable sandbox")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="changelines-viewport-") as temp:
-        run(args.idea.resolve() / "Contents", args.plugin_zip.resolve(), Path(temp).resolve())
+        run(args.idea.resolve() / "Contents", args.plugin_zip.resolve(), Path(temp).resolve(), args.theme)

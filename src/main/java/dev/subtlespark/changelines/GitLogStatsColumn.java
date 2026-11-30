@@ -1,7 +1,6 @@
 package dev.subtlespark.changelines;
 
 import com.intellij.openapi.project.Project;
-import com.intellij.openapi.vcs.FileStatus;
 import com.intellij.openapi.vcs.ProjectLevelVcsManager;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.ui.ColoredTableCellRenderer;
@@ -54,8 +53,8 @@ public final class GitLogStatsColumn implements VcsLogCustomColumn<GitLogStatsCo
                 append(status.text, base);
                 return;
             }
-            append(status.text.substring(0, separator), new SimpleTextAttributes(base.getStyle(), FileStatus.ADDED.getColor()));
-            append(status.text.substring(separator), new SimpleTextAttributes(base.getStyle(), FileStatus.DELETED.getColor()));
+            append(status.text.substring(0, separator), new SimpleTextAttributes(base.getStyle(), LineCountColors.ADDED));
+            append(status.text.substring(separator), new SimpleTextAttributes(base.getStyle(), LineCountColors.REMOVED));
         }
 
         @Override public PreferredWidth getPreferredWidth() {

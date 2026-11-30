@@ -2,7 +2,6 @@ package dev.subtlespark.changelines;
 
 import com.intellij.openapi.vcs.changes.Change;
 import com.intellij.openapi.vcs.changes.ContentRevision;
-import com.intellij.ui.JBColor;
 import com.intellij.ui.SimpleColoredComponent;
 import com.intellij.ui.SimpleTextAttributes;
 
@@ -21,9 +20,9 @@ final class ChangeLinesRenderer implements TreeCellRenderer {
     private final BiFunction<Change, LineStatsService.Result, String> reviewSuffix;
     private final ViewportPinnedCell pinnedCell = new ViewportPinnedCell();
     private static final SimpleTextAttributes ADDED = new SimpleTextAttributes(SimpleTextAttributes.STYLE_PLAIN,
-            JBColor.namedColor("ChangeLines.added", new JBColor(0x247A38, 0x73B97B)));
+            LineCountColors.ADDED);
     private static final SimpleTextAttributes REMOVED = new SimpleTextAttributes(SimpleTextAttributes.STYLE_PLAIN,
-            JBColor.namedColor("ChangeLines.removed", new JBColor(0xC62828, 0xE88989)));
+            LineCountColors.REMOVED);
 
     ChangeLinesRenderer(TreeCellRenderer delegate, BiFunction<Change, Boolean, LineStatsService.Result> statistics) {
         this(delegate, statistics, (change, result) -> "");
