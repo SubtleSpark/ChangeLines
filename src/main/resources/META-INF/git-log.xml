@@ -1,0 +1,12 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <vcsLogCustomColumn implementation="dev.subtlespark.changelines.GitLogStatsColumn"/>
+    </extensions>
+    <actions>
+        <action id="ChangeLines.RecalculateLogStats" class="dev.subtlespark.changelines.RecalculateLogStatsAction"
+                text="重新计算增删行数" description="重新计算增删行数：清除当前日志仓库的行数缓存，先更新可见提交"
+                icon="AllIcons.Actions.ForceRefresh">
+            <add-to-group group-id="Vcs.Log.Toolbar" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>
