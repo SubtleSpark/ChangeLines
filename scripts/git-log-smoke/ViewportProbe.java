@@ -5,7 +5,8 @@ import com.intellij.openapi.actionSystem.ActionToolbar;
 import com.intellij.openapi.actionSystem.impl.ActionButton;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.startup.StartupActivity;
-import com.intellij.openapi.vcs.FileStatus;
+import com.intellij.ide.ui.LafManager;
+import com.intellij.ui.JBColor;
 import com.intellij.ui.SimpleColoredComponent;
 import com.intellij.vcs.log.impl.VcsProjectLog;
 import com.intellij.vcs.log.ui.VcsLogUiImpl;
@@ -34,6 +35,13 @@ public final class ViewportProbe implements StartupActivity.DumbAware {
         start.addActionListener(event -> {
             if (!VcsProjectLog.isAvailable(project)) return;
             start.stop();
+            String theme = System.getProperty("changelines.smoke.theme");
+            if (theme != null) {
+                var laf = LafManager.getInstance();
+                laf.setCurrentUIThemeLookAndFeel(theme.equals("light") ? laf.getDefaultLightLaf() : laf.getDefaultDarkLaf());
+                laf.updateUI();
+                if (JBColor.isBright() != theme.equals("light")) throw new AssertionError("theme " + theme);
+            }
             VcsProjectLog.runInMainLog(project, ui -> {
                 var table = ((VcsLogUiImpl)ui).getTable();
                 var column = VcsLogCustomColumn.KEY.getExtensionList().stream()
@@ -158,16 +166,18 @@ public final class ViewportProbe implements StartupActivity.DumbAware {
         var component = renderer.getTableCellRendererComponent(table, value, false, false, row, index);
         var cell = com.intellij.util.ui.UIUtil.findComponentOfType((javax.swing.JComponent)component, SimpleColoredComponent.class);
         var parts = cell.iterator();
-        if (!parts.next().equals("+1") || !FileStatus.ADDED.getColor().equals(parts.getTextAttributes().getFgColor())
-                || !parts.next().equals(" −1") || !FileStatus.DELETED.getColor().equals(parts.getTextAttributes().getFgColor())) {
-            throw new AssertionError("unselected VCS colors or text");
+        if (!parts.next().equals("+1") || !new JBColor(0x247A38, 0x73B97B).equals(parts.getTextAttributes().getFgColor())
+                || !parts.next().equals(" −1") || !new JBColor(0xC62828, 0xE88989).equals(parts.getTextAttributes().getFgColor())) {
+            throw new AssertionError("unselected line-count palette or text");
         }
-        var selected = renderer.getTableCellRendererComponent(table, value, true, true, row, index);
         int date = table.getVisibleColumns().stream().map(c -> c.getId()).toList().indexOf("Default.Date");
-        var nativeCell = table.getCellRenderer(row, date)
-                .getTableCellRendererComponent(table, "date", true, true, row, date);
-        if (!nativeCell.getForeground().equals(selected.getForeground()) ||
-                !nativeCell.getBackground().equals(selected.getBackground())) throw new AssertionError("selection colors");
+        for (boolean focused : new boolean[]{true, false}) {
+            var selected = renderer.getTableCellRendererComponent(table, value, true, focused, row, index);
+            var nativeCell = table.getCellRenderer(row, date)
+                    .getTableCellRendererComponent(table, "date", true, focused, row, date);
+            if (!nativeCell.getForeground().equals(selected.getForeground()) ||
+                    !nativeCell.getBackground().equals(selected.getBackground())) throw new AssertionError("selection colors");
+        }
     }
 
     private static void log(String message) {
