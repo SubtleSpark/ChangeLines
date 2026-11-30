@@ -1,0 +1,18 @@
+README.md
+  h_e1e61ddab93292 22
+RELEASE_NOTES.md
+  h_e1e61ddab93292 1,3,5-7,9
+build.gradle.kts
+  h_e1e61ddab93292 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "484cdd93d844b6543f0b38236bea9e8688b492a0",
+  "prompts": {},
+  "humans": {
+    "h_e1e61ddab93292": {
+      "author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
