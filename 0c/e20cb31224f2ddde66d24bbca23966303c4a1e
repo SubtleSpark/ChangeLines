@@ -1,0 +1,24 @@
+README.md
+  h_e1e61ddab93292 13-14
+scripts/git-log-smoke/ViewportProbe.java
+  h_e1e61ddab93292 8-9,38-44,169-171,174-180
+scripts/git-log-smoke/run.py
+  h_e1e61ddab93292 86,121-122,146,149
+src/main/java/dev/subtlespark/changelines/ChangeLinesRenderer.java
+  h_e1e61ddab93292 23,25
+src/main/java/dev/subtlespark/changelines/GitLogStatsColumn.java
+  h_e1e61ddab93292 56-57
+src/main/java/dev/subtlespark/changelines/LineCountColors.java
+  h_e1e61ddab93292 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ce20cb31224f2ddde66d24bbca23966303c4a1e",
+  "prompts": {},
+  "humans": {
+    "h_e1e61ddab93292": {
+      "author": "huangcj <1411187249@qq.com>"
+    }
+  }
+}
